@@ -7,33 +7,27 @@ const axiosInstance = axios.create({
 
 // global error handling
 axiosInstance.interceptors.response.use(
-(response)=>{
- console.log("api response recieved");
- return response
-},(error)=>{
-  if(error.response){
-    const status=error.response.status
-    if(status===401){
-      console.log("unauthorsed access");
-      
-    }else if(status===404){
-      console.log("api or resource not found");
-      
-    } else if(status===500){
-       console.log("server error");
-       
-    }else{
-      console.log("HTTP error",status);
-      
+  (response) => {
+    console.log("API Response received");
+    return response
+  },
+  (error) => {
+    if (error.response) {
+      const status = error.response.status
+      if (status === 401) {
+        console.log("Unauthorized access");
+      } else if (status === 404) {
+        console.log("API or resource not found");
+      } else if (status === 500) {
+        console.log("Server error");
+      }else if (error.request) {
+        return error.request
+      } else {
+        console.log("Error", error.message);
+      }
     }
-  }else if(error.request){
-    console.log("no response from server");
-    
-  }else{
-    console.log("error",error.message);
-    
+    return Promise.reject(error)
   }
-  return Promise.reject(error)
-}
 )
+
 export default axiosInstance

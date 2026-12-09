@@ -1,15 +1,18 @@
 import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from 'react-icons/fa'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Header from '../User/Components/Header'
 import Footer from '../Components/Footer'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { registerAPI } from '../services/allAPI'
+import { ToastContainer, toast } from 'react-toastify';
+
 
 function Auth({insideRegister}) {
 
   const [togglePasswordType,settogglePasswordType]=useState(false)
+  const navigate= useNavigate()
 
   const formik = useFormik({
     initialValues:{
@@ -22,16 +25,28 @@ function Auth({insideRegister}) {
     email:Yup.string().email("Invalid email").required("required"),
     password:Yup.string().required("required")
   }),
-   onSubmit:(values)=>{
-    console.log(values); 
-    handleRegister(values)
+   onSubmit:(values,{resetForm})=>{
+    console.log(values);
+    if (insideRegister) {
+          handleRegister(values)
+
+    } else{
+      console.log("Login Api call");
+      
+    }
+    resetForm() 
    }
 })
 
 const handleRegister = async (userData)=>{
-   const result = registerAPI(userData)
+   const result = await registerAPI(userData)
    console.log(result);
-   
+   if(result.status==201){
+    toast.success("Register Successfull..Please Login")
+   }else{
+    toast.error(result.response)
+   }
+   navigate('/login')
 }
 
   return (
@@ -85,7 +100,7 @@ const handleRegister = async (userData)=>{
                     insideRegister?
                     <button type='submit' className='bg-green-800 w-full p-2 rounded'>Register</button>
                     :
-                    <button className='bg-green-800 w-full p-2 rounded'>Login</button>
+                    <button type='submit' className='bg-green-800 w-full p-2 rounded'>Login</button>
                   }
   
                 </div>
@@ -110,6 +125,7 @@ const handleRegister = async (userData)=>{
             </form>
           </div>
           </div>
+           <ToastContainer position='top-center' theme='colored' autoClose={3000}/>
       </div>
        <Footer/>
    </>
