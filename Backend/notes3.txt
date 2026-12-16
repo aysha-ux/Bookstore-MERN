@@ -982,6 +982,39 @@ ex: $regex, $text, $where, $options
  }
  ]
 )
+11. MongoDB Atlas is a cloud based Database-as-a-service (DBaaS) provided by mongoDB. It allows developers to deploy, managem and scale mongo DB database on the cloud without handling server setup or maintanence
+
+             MONGOOSE
+-------------------------------------------
+1.Mongoose is an open-source object data modelling (ODM) library for mongoDB desgned for using asynchronous Node.js
+2.uses:
+    -structured schema based solution to model application state- built in validation
+    -type castng
+    -middleware to simplify data handling
+3.schema: structure of document stored in collection 
+   -to create schema :create an object for schema class of mongoose ,structure/blueprint of data 
+4.model : it represents a collection in mongodb and is used to interact with documents in that collection 
+    - to create model: use mongoose model method
+5. Schema -> Model -> collection -> Documents
+6. CRUD Operation to use Model
+* Create :
+1. Create an object for model, and save the object in order to available in mongoDB
+2. Create method to insert document, syntax : model-name.create({key:value})
+* Read
+1. find / findMany / findById
+* Update
+1. updateOne / updateMany / findByIdandUpdate
+* Delete
+1. deleteOne / deleteMany/ findByIdandDelete
+
+* Key features of MongoDB Atlas : cloud hoisting, Automatic scaling, security, backup & recovery, monitoring, easy connection
+* steps to use MongoDB Atlas
+* Create accout on MongoDB Atlas
+* create cluster
+* Create DB user
+* Add IP address
+* Get connection String
+* connect in node js project
 
                     NODE
 ---------------------------------------------------------------------
@@ -1041,7 +1074,35 @@ EXPRESS JS
   - Model : handles database logic
   - View : Handles UI / Frontend display
   - Controller : Handles business logic, (receives request --> Processes data --> sends response)
+5.Flow of MVC Architecture
+user request==>route-->controller-->model-->database-->controller-->view/JSON response
+6.Authentication & Authorization
 
+Authentication is the process of verifying the identity of a user
+
+Authorization means checking what permissions a user has after login.
+
+
+            JSON WEB token
+ --------------------------------------------
+
+1.JWT is a secure way to authenticate users and share user data between client and server
+2 What is JWT?
+ 
+* When user logs in succesfully
+1. server creates a token using JWT
+2. sends token to the client
+3. client stores token
+4. client sends token with future requests
+
+3. JWT Structure : It has 3 parts - Header.Payload.Signature
+* Header : Algorithm + token type
+* Payload : user data can be stored for future use
+* Signature : used to verify token is valid
+
+4. to Install JSON Web Token : npm install jsonwebtoken
+5. Create token : use sign Method
+6. Verify Token : use verify method
 
 STEPS TO CREATE A EXPRESS SERVER
 --------------------------------------
