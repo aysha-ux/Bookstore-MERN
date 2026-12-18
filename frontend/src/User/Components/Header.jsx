@@ -47,7 +47,7 @@ if(sessionStorage.getItem("token") && sessionStorage.getItem("users")){
 <div>
   {/* Profile icon */}
   <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
-    <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg":dp} alt="profile icon" />
+    <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp=="" ? "https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg" : `http://localhost:3000/uploads/${dp}`} alt="profile icon" />
   </button>
   {/* dropdown menu */}
   { dropDown &&
@@ -77,7 +77,7 @@ if(sessionStorage.getItem("token") && sessionStorage.getItem("users")){
 <div>
   {/* Profile icon */}
   <button onClick={()=>setDropdown(!dropDown)} className='shadow-sm rounded hover:bg-gray-100 ms-1 p-1'>
-    <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp==""?"https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg":dp} alt="profile icon" />
+    <img width={'40px'} height={'40px'} style={{borderRadius:'50%'}} src={dp=="" ? "https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg" : `http://localhost:3000/uploads/${dp}`} alt="profile icon" />
   </button>
   {/* dropdown menu */}
   { dropDown &&

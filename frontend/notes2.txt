@@ -1020,6 +1020,23 @@ ex: $regex, $text, $where, $options
        - Environment variable : they are secret data or configuration of an application, to hold environment variables we have to create .env files
 
 
+
+                     multer
+-------------------------------------
+* **Overview:** A Node.js middleware designed to process `multipart/form-data` requests, commonly used for file uploads.
+* **Setup:** Install via `npm i multer`.
+* **Key Capabilities:**
+* Attaches a `body` object (form text fields) and a `file` or `files` object (uploaded files) to the request.
+* Supports custom storage configuration for saved files.
+* Allows file filtering before acceptance.
+
+
+* **Scope:** Can be applied as route-specific middleware rather than globally.
+* **Common Methods:**
+* `single('fieldName')`: Handles one uploaded file for that field.
+* `array('fieldname')`: Handles multiple uploaded files under that field.
+
+
             CORS : CROSS ORIGIN RESOURCE SHARING
 -------------------------------------------------------------
 1. It is a browser security feature that controls whether a frontend origin can access resources from another origin
@@ -1037,3 +1054,73 @@ ex: $regex, $text, $where, $options
 1. Express js is a fast, minimal and flexible web framework for node js
 2. It uses : web servers, REST APIs, Backend applications, MERN Stack applications
 3. Use Express : Easy routing, Middleware support, Rest API Creation, Fast Develeopment, works with mongoDB, large Ecosystem
+4. MVC Archtecture of express server : it is a design pattern used to organize Express.js application cleanly and proffessionally
+* Model : handles database logic
+* View : Handles UI / Fy前端 display *(note: "Fy前端" is a typo in the image for "Frontend")*
+* Controller : Handles business logic, (receives request --> Processes data --> sends response)
+
+
+5. Flow of MVC ARCHITECHTURE
+user request --> route -- controller --> model --> database -->controller --> view/JSON response
+6. Authentication & Authorization
+* Authentication is the process of verifying the identity of a user
+* Authorization means checking what permissions a user has after login.
+
+
+7. Middleware : Function that runs between the request and response cycle
+* Middleware function can
+1. Passes control to the next middleware / controller function
+2. sends a response directly
+3. Hadles errors
+
+
+* Types of Middlewares
+1. Application Specific middleware : A middleware active in entire app
+2. Route specific middleware : A middleware only active at certain route
+
+
+* to create middleware : create a function with 3 arguments (req,res,next)
+* Request flow : Client request -> Middleware -> Route Handler -> Response
+* Request flow with multiple middleware : Client request -> Middleware1 -> Middleware2 -> Middleware3 -> Route -> Response
+
+
+```
+| | | | | | | | | | JSON WEB token
+--------------------------------------------------------------------------------
+1.JWT is a secure way to authenticate users and share user data between client and server
+2 What is JWT?
+  - When user logs in succesfully
+    1. server creates a token using JWT
+    2. sends token to the client
+    3. client stores token
+    4. client sends token with future requests
+3. JWT Structure : It has 3 parts - Header.Payload.Signature
+  - Header : Algorithm + token type
+  - Payload : user data can be stored for future use
+  - Signature : used to verify token is valid
+4. to Install JSON Web Token : npm install jsonwebtoken
+5. Create token : use sign Method
+6. Verify Token : use verify method
+```[cite: 4]
+
+```
+
+
+```
+STEPS TO CREATE A EXPRESS SERVER
+-----------------------------------------------------
+1. Create a folder to hold all files of project
+2. Create project configuration file using command : npm init -y
+3. create .env file to hold project secret / configuration data
+4. create .gitignore file to add files / folders to avoid adding to git
+5. Install packages : express, cors, dotenv
+6. Update package.json file scripts by adding start as "node index.js", whhere index.js is the main entry file of project
+7. create index.js file where we define express server
+   - import all packages
+   - create server using express
+   - enable cors in server
+   - setup port for server app
+   - start server to listen client request to that port/available server in internet
+   - Resolve API (get request to http://localhost:3000/) using express
+     - syntax : server.httpRequest(url,callback), use callback to define the logic to solve the api
+
