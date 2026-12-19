@@ -6,6 +6,7 @@ import UploadStatus from '../Components/UploadStatus'
 import PurchaseHistory from '../Components/PurchaseHistory'
 import Header from '../Components/Header'
 import Footer from '../../Components/Footer'
+import axiosInstance from '../../API/axiosInstance'
 
 function Profile() {
   const [currentTab,setCurrentTab] = useState(1)
@@ -16,7 +17,7 @@ function Profile() {
   useEffect(()=>{
     if(sessionStorage.getItem("token") && sessionStorage.getItem("users")){
       const user = JSON.parse(sessionStorage.getItem("users"))
-      setDp(user?.picture)
+      setDp(user?.picture || "")
       setUserName(user?.username)
       setBio(user?.bio)
     }
@@ -28,7 +29,7 @@ function Profile() {
 
             <div style={{ height: '200px' }} className='bg-black'></div>
             <div style={{ height: '230px', width: '230px', borderRadius: '50%', marginLeft: '75px', marginTop: '-130px' }} className='bg-white p-3'>
-                <img style={{ height: '200px', width: '200px', borderRadius: '50%' }} src={dp==""?"https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg":dp}alt="user" />
+          <img style={{height:'200px',width:'200px',borderRadius:'50%'}} src={dp==""?"https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg":dp.startsWith("https://lh3.googleusercontent.com")?dp:`${axiosInstance.defaults.baseURL}/uploads/${dp}`} alt="user" />
             </div>
             <div className='flex justify-between px-20 mt-5'>
                 <div className='flex items-center'>
