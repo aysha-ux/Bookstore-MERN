@@ -32,6 +32,6 @@ server.listen(PORT,()=>{
 
 // resolve API using express
 server.get('/',(req,res)=>{
-  res.status(200).send(`<h1>Server started and waiting for the cliet request</h1>`)
+  res.status(200).send(`<h1>Server started and waiting for the client request</h1>`)
 })
 

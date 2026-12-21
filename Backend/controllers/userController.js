@@ -50,7 +50,7 @@ exports.googleLoginController = async(req,res)=>{
   const {email,password,username,picture}=req.body
   const existingUser=await users.findOne({email})
   if(existingUser){
-      const token = jwt.sign({usermail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
+      const token = jwt.sign({userMail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
       res.status(200).json({
         user:existingUser,token
       })
@@ -60,7 +60,7 @@ const newUser=await users.create({
    username,email,password:encryptedPassword,picture
 
 })
-const token =jwt.sign({usermail:newUser.email,role:newUser.role},process.env.JWTSECRET)
+const token =jwt.sign({userMail:newUser.email,role:newUser.role},process.env.JWTSECRET)
 res.status(200).json({user:newUser,token})
     }
 }
