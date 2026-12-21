@@ -4,6 +4,7 @@ import { FaPen } from 'react-icons/fa'
 import { FaX } from 'react-icons/fa6'
 import axiosInstance from '../../API/axiosInstance'
 import { useEffect } from 'react'
+import { ToastContainer, toast } from 'react-toastify';
 
 
 function Edit() {
@@ -13,6 +14,8 @@ function Edit() {
   })
   const [existingPicture,setExistingPicture] = useState("")
   const [preview,setPreview]=useState("")
+  const [imageFileType,setImageTypeFile]=useState(true)
+const [passwordMatch,setPasswordMatch] = useState(false)
 
   useEffect(()=>{
   if(sessionStorage.getItem("users")){
@@ -21,10 +24,42 @@ function Edit() {
     setExistingPicture(user?.picture || "")
   }
 },[])
-  console.log(userDetails);
-  console.log(existingPicture);
+//   console.log(userDetails);
+//   console.log(existingPicture);
   
-  
+const handleFileUpload = (e) => {
+  // console.log(e.target.files[0]);
+  const imageFile = e.target.files[0]
+  if(imageFile.type.startsWith("image/")){
+    setUserDetails({...userDetails,picture:e.target.files[0]})
+    const url = URL.createObjectURL(e.target.files[0])
+    setPreview(url)
+    setImageTypeFile(true)
+  }else{
+    setImageTypeFile(false)
+  }
+}
+
+const checkPasswordMatch = (data)=>{
+  setUserDetails({...userDetails,cPassword:data})
+  userDetails.password == data ? setPasswordMatch(false) : setPasswordMatch(true)
+}
+
+const resetProfileForm = () => {
+  const user = JSON.parse(sessionStorage.getItem("users"))
+  setUserDetails({username:user.username,role:user.role,bio:user.bio,id:user._id,password:"",cPassword:"",picture:""})
+  setExistingPicture(user.picture)
+  setPreview("")
+  setImageTypeFile(true)
+  setPasswordMatch(false)
+}
+
+const handleUserUpdate = async ()=> {
+  const {username,password,cPassword,bio,id,picture} = userDetails
+  if(!username || !password || !cPassword || !bio){
+    toast.info("Please fill the form completely")
+  }
+}
 
     return (
         <>
@@ -51,48 +86,47 @@ function Edit() {
                             {/* Body */}
 <div className='flex justify-center items-center my-5 flex-col'>
   <label htmlFor="userProfile">
-    <input type="file" id='userProfile' hidden />
+    <input onChange={e=>handleFileUpload(e)} type="file" id='userProfile' hidden />
     {
       existingPicture == "" ?
-      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src="https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg" alt="user" />
+      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src={preview?preview:"https://static.vecteezy.com/system/resources/thumbnails/036/594/092/small_2x/man-empty-avatar-photo-placeholder-for-social-networks-resumes-forums-and-dating-sites-male-and-female-no-photo-images-for-unfilled-user-profile-free-vector.jpg"} alt="user" />
       :
       existingPicture.startsWith("https://lh3.googleusercontent.com")?
-      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src={existingPicture} alt="user" />
+      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src={preview?preview:existingPicture} alt="user" />
       :
-      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src={`${axiosInstance.defaults.baseURL}/uploads/${existingPicture}`} alt="user" />
+      <img style={{ height: '100px', width: '100px', borderRadius: '50%' }} src={preview?preview:`${axiosInstance.defaults.baseURL}/uploads/${existingPicture}`} alt="user" />
     }
-    <button style={{ marginLeft: '60px', marginTop: '-25px' }} className='bg-black text-white px-2 py-2 rounded fixed'><FaPen /></button>
+<span style={{ marginLeft: '60px', marginTop: '-25px' }} className='bg-black text-white px-2 py-2 rounded fixed'><FaPen /></span>
   </label>
-
-                                {/* username */}
+{!imageFileType && <div className='mt-5 text-yellow-500 text-sm'>*Please upload image file</div>
+}                                {/* username */}
                                 <div className='mt-10 mb-3 w-full px-5'>
-                                    <input value={userDetails.username} type='text' placeholder='Username' className='w-full bg-gray-100 rounded p-2' />
+<input value={userDetails.username} onChange={e => setUserDetails({...userDetails, username: e.target.value})} type='text' placeholder='Username' className='w-full bg-gray-100 rounded p-2' />
                                 </div>
 
                                 {/* Password */}
                                 <div className='mb-3 w-full px-5'>
-                                    <input value={userDetails.password} type='text' placeholder='New Password' className='w-full bg-gray-100 rounded p-2' />
+<input value={userDetails.password} onChange={e => setUserDetails({...userDetails, password: e.target.value})} type='password' placeholder='New Password' className='w-full bg-gray-100 rounded p-2' />
                                 </div>
 
                                 {/* new Password */}
                                 <div className='mb-3 w-full px-5'>
-                                    <input value={userDetails.cPassword} type='text' placeholder='Confirm Password' className='w-full bg-gray-100 rounded p-2' />
-                                </div>
-
-                                {/* Bio */}
+<input value={userDetails?.cPassword} onChange={e=>checkPasswordMatch(e.target.value)} type="password" placeholder='Confirm Password' className='w-full bg-gray-100 rounded p-2' />                                </div>
+{passwordMatch && <div className='text-sm text-yellow-500 mb-3'>*Password and confirm password must be same</div>
+}                                {/* Bio */}
                                 <div className='mb-3 w-full px-5'>
-                                    <input value={userDetails.bio} type='text' placeholder='Bio' className='w-full bg-gray-100 rounded p-2' />
-                                </div>
+<input value={userDetails.bio} onChange={e => setUserDetails({...userDetails, bio: e.target.value})} type='text' placeholder='Bio' className='w-full bg-gray-100 rounded p-2' />                                </div>
 
                                 {/* reset & update */}
                                 <div className='flex justify-end mt-5 px-5 w-full'>
-                                    <button className='bg-yellow-600 text-white px-5 py-1 font-bold rounded'>RESET</button>
-                                    <button className='bg-green-600 text-white px-5 py-1 font-bold rounded ms-3'>UPDATE</button>
+<button onClick={resetProfileForm} className='bg-yellow-600 text-white px-5 py-1 font-bold rounded'>RESET</button>                                    <button className='bg-green-600 text-white px-5 py-1 font-bold rounded ms-3'>UPDATE</button>
                                 </div>
                             </div>
                         </div>
                     </>
                 }
+                        <ToastContainer position='top-center' theme='colored' autoClose={3000} />
+                
             </div>
 
         </>
