@@ -92,3 +92,5 @@ const updateUser = await users.findByIdAndUpdate(
 )
 res.status(200).json(updateUser)
 }
+
+

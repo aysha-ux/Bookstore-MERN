@@ -5,9 +5,11 @@ import { FaX } from 'react-icons/fa6'
 import axiosInstance from '../../API/axiosInstance'
 import { useEffect } from 'react'
 import { ToastContainer, toast } from 'react-toastify';
-
+import { userUpdateAPI } from '../../services/allAPI'
+import { useNavigate } from 'react-router-dom'
 
 function Edit() {
+  const navigate =useNavigate()
   const [offCanvas, setOffCanvas] = useState(false)
   const [userDetails,setUserDetails] = useState({
     username:"",password:"",cPassword:"",picture:"",role:"",bio:"",id:""
@@ -58,10 +60,29 @@ const handleUserUpdate = async ()=> {
   const {username,password,cPassword,bio,id,picture} = userDetails
   if(!username || !password || !cPassword || !bio){
     toast.info("Please fill the form completely")
+  }else if(!passwordMatch){
+    const reqBody = new FormData()
+    for(let key in userDetails){
+      if(key!="picture"){
+reqBody.append(key, userDetails[key])
+      }else{
+        preview ? reqBody.append("picture",picture) : reqBody.append("picture",existingPicture)
+      }
+    }
+
+   // api call
+const result = await userUpdateAPI(id,reqBody)
+console.log(result)
+if(result.status==200){
+  toast.success("User Profile updated successfully..Please Login!!!")
+  setTimeout(() => {
+    sessionStorage.clear()
+    navigate('/login')
+  }, 1500);
+}
   }
 }
-
-    return (
+return (
         <>
 
             <div>
@@ -119,7 +140,7 @@ const handleUserUpdate = async ()=> {
 
                                 {/* reset & update */}
                                 <div className='flex justify-end mt-5 px-5 w-full'>
-<button onClick={resetProfileForm} className='bg-yellow-600 text-white px-5 py-1 font-bold rounded'>RESET</button>                                    <button className='bg-green-600 text-white px-5 py-1 font-bold rounded ms-3'>UPDATE</button>
+<button onClick={resetProfileForm} className='bg-yellow-600 text-white px-5 py-1 font-bold rounded'>RESET</button>                                    <button onClick={handleUserUpdate} className='bg-green-600 text-white px-5 py-1 font-bold rounded ms-3'>UPDATE</button>
                                 </div>
                             </div>
                         </div>
