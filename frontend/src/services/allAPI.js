@@ -22,3 +22,9 @@ export const googleLoginAPI = async(userData)=>{
 export const userUpdateAPI = async(userId,userData)=>{
   return await apiService("PUT",`/user/${userId}`,userData)
 }
+
+// add book : called by uploadbooks component when add book button clicked
+
+export const addBookAPI = async (bookDetails) => {
+    return await apiService("POST", "/books", bookDetails)
+}
