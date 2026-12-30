@@ -33,3 +33,11 @@ exports.getHomePageBookController = async (req,res) => {
     const homeBooks = await books.find().sort({_id:-1}).limit(4)
     res.status(200).json(homeBooks)
 }
+
+// get all books excluding logged in user uploaded book
+exports.getBooksPageController = async(req,res)=>{
+    console.log("getBooksPageController");
+    const loginUserMail = req.payload
+    const allBooks = await books.find({sellerMail:{$ne:loginUserMail}})
+    res.status(200).json(allBooks)
+}
