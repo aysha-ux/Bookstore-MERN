@@ -28,3 +28,9 @@ export const userUpdateAPI = async(userId,userData)=>{
 export const addBookAPI = async (bookDetails) => {
     return await apiService("POST", "/books", bookDetails)
 }
+
+// get home page books : called by Home component when page opens
+
+export const getHomePageBookAPI = async()=>{
+    return await apiService("GET", "/home-books", {})
+}

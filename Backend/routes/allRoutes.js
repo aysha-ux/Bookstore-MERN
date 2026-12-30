@@ -14,6 +14,11 @@ router.post('/login',userController.loginController)
 //google login
 router.post('/google-login',userController.googleLoginController)
 
+// home books 
+router.get('/home-books',bookController.getHomePageBookController)
+
+// --------------------------------------Authorised user--------------------------------
+
 //user edit
 router.put('/user/:id',authMiddleware,multerMiddleware.single('picture'), userController.userEditController)
 
