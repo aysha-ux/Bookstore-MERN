@@ -41,3 +41,14 @@ exports.getBooksPageController = async(req,res)=>{
     const allBooks = await books.find({sellerMail:{$ne:loginUserMail}})
     res.status(200).json(allBooks)
 }
+
+// get user uploaded books : display books uploaded by logged in user
+exports.getUserUploadBookController = async (req, res) => {
+    console.log("Inside getUserUploadBookController");
+
+    const loginUserMail = req.payload
+
+    const userUploadBooks = await books.find({ sellerMail: loginUserMail })
+
+    res.status(200).json(userUploadBooks)
+}
